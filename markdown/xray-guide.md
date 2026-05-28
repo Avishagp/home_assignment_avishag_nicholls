@@ -1,17 +1,17 @@
 # Block Builds on Critical Vulnerabilities
 
-You can configure [Xray](https://docs.jfrog.com/security/docs/xray) scans to immediately fail a build when a critical vulnerability is detected. This helps prevent high-risk artifacts from progressing through your pipeline.
+You can configure [Xray](https://docs.jfrog.com/security/docs/xray) scans to immediately fail a build when a critical vulnerability is detected.
 
 ## How it Works
 
 Xray checks vulnerability severity during its scan. If a vulnerability with a CVSS score of 9.0 or higher is found, the build stops automatically.
 
-## Prerequisites
+## Requirements
 
 Before using this feature, make sure the following requirements are met:
 
 - Xray version 3.85 or later.
-- Authenticated JFrog CLI session.
+- An authenticated JFrog CLI session.
 
 On versions earlier than 3.85, the flag is ignored silently. Your build will not fail on critical vulnerabilities, even if `enforce_critical_block: true` is configured.
 
@@ -20,7 +20,7 @@ On versions earlier than 3.85, the flag is ignored silently. Your build will not
 Add the following parameter to your scan configuration:
 
 ```yaml
-scan:
+scan_settings:
     ...
     enforce_critical_block: true
 ```
@@ -40,9 +40,9 @@ As a result, the CI/CD runner exits with an error code right away and blocks all
 
 ```yaml
 scan_settings:
-  fail_on_scan: true
-  enforce_critical_block: true
-  allow_grace_period: false
+    fail_on_scan: true
+    enforce_critical_block: true
+    allow_grace_period: false
 ```
 
 ## Further Reference
@@ -93,6 +93,7 @@ Also I prefer writing in a way that makes the documentation extremely scannable,
 ChatGPT usually doesn't follow this style. The initial response to my prompt was over 100 lines and contained a lot of fluff and hallucinations, assumptions made on JFrog and Xray.
 
 I had to re-run the prompt with clearer guidelines, then restructure things. I removed some fluff, and made the phrasing of sentences clearer.
+
 For example the sentence `On versions earlier than 3.85, the flag is ignored silently. Your build will not fail on critical vulnerabilities, even if 'enforce_critical_block: true' is configured.` was initially `If you use this configuration on an Xray version earlier than 3.85, the flag is ignored silently. In this case, builds continue without blocking critical vulnerabilities.`, which I thought wasn't clear enough on the impact of using the flag on an earlier version of Xray, especially if a developer is scanning through the document. I wanted it to be very clear and seem more urgent.
 
 ### Why is human verification essential in security technical writing?
@@ -103,4 +104,4 @@ But decent-looking is not the same as actually decent. If decent-looking was eno
 
 Even if in the future only LLMs will read technical documentation, the fact that AI still can't be counted upon to produce coherent, technically accurate documentation means that a human verification must be added somewhere in the middle. Someone that understands what the product is, what the feature is, how it works and what it can and can't do.
 
-In the case of human readers it's even more important. Good documentation is one of the many faces of the company. AI doesn't care what something looks like, but humans do. Only a human can make sure the documentation is structured correctly, is not too text-heavy, easy to scan through and has diagrams or screenshots that help the understanding of the product and break up the text. The design of documentation is something only a human eye can see and appreciate correctly.
+In the case of human readers it's even more important. Good documentation is one of the many faces of a company. AI doesn't care what something looks like, but humans do. Only a human can make sure the documentation is structured correctly, is not too text-heavy, easy to scan through and has diagrams or screenshots that help the understanding of the product and break up the text. The design of documentation is something only a human eye can see and appreciate correctly.

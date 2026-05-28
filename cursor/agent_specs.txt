@@ -1,0 +1,10 @@
+# JFrog Security Documentation Style Instructions and Constraints
+# Target Audience: Busy DevOps, DevSecOps, and Platform Engineers
+
+1. Write in a clear, direct, concise manner, referencing a second person like a knowledgeable friend. Avoid marketing language, fluff, or overly abstract phrasing.
+
+2. Keep structure simple and scannable. Use short paragraphs and add spacing where necessary.
+
+3. Use technical jargon that's suitable for a Junior DevOps or security engineers. Don't assume they know everything, explain terms that might be unclear and insert links where applicable.
+
+4. Do NOT duplicate meaning across sentences. Each sentence must introduce a new piece of information, or explain further the information presented before. Do not rephrase te same impact in multiple ways.
